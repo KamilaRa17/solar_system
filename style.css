@@ -1,0 +1,435 @@
+/* 1. Цвет по умолчанию. Для каждой планеты он меняется в самом низу файла */
+:root {
+  --color: #ffd479;
+}
+
+/* 2. Общие настройки страницы: тёмный космический фон с лёгким свечением */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: white;
+  background: linear-gradient(180deg, #1a2252, #0a0d24);
+  background-attachment: fixed;   
+}
+
+a {
+  color: var(--color);
+}
+
+/* 3. Шапка с меню */
+header {
+  background: #0b0f26;
+  padding: 16px 24px;
+  border-bottom: 2px solid var(--color); 
+}
+
+header a {
+  margin-right: 16px;
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* 4. Основная часть: по центру, не шире 800px */
+main {
+  position: relative;      
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 0 0 8px;
+  color: var(--color);
+}
+
+h2 {
+  color: var(--color);
+  margin-top: 36px;
+}
+
+.lead {
+  font-size: 20px;
+  color: #c4c9ea;
+}
+
+.type {
+  margin: 0 0 24px;
+  color: #a3a9cf;
+}
+
+/* 5. Большой знак планеты на фоне страницы */
+.symbol {
+  position: absolute;      
+  top: 0;
+  right: 24px;
+  font-size: 200px;
+  line-height: 1;
+  color: var(--color);
+  opacity: 0.2;           
+  pointer-events: none;    
+}
+
+/* 6. Карточки планет на главной */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.card {
+  position: relative;
+  min-height: 110px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #1d2556;
+  padding: 18px;
+  border-radius: 16px;
+  border-top: 4px solid var(--color);
+  text-decoration: none;
+  color: white;
+  transition: transform 0.2s;   
+}
+
+.card:hover {
+  background: #27317a;
+  transform: translateY(-4px); 
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 0;
+  color: #a3a9cf;
+  font-size: 14px;
+}
+
+.mini {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  font-size: 60px;
+  color: var(--color);
+  opacity: 0.25;
+}
+
+/* 7. Таблицы */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1d2556;
+  border-radius: 12px;
+  overflow: hidden;       
+}
+
+th {
+  background: #11163a;
+  color: var(--color);
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #3a4585;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* 8. Список интересных фактов */
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+li::marker {
+  color: var(--color);    
+}
+
+/* 9. Кнопки «назад / вперёд» */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.pager a {
+  padding: 10px 18px;
+  border: 1px solid var(--color);
+  border-radius: 99px;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  background: var(--color);
+  color: #0a0d24;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #a3a9cf;
+}
+
+/* 11. Цвета планет: каждый класс меняет --color */
+.mercury { --color: #b8a99a; }
+.venus { --color: #f0b35a; }
+.earth { --color: #4fb3ff; }
+.mars { --color: #ff6b4a; }
+.jupiter { --color: #e8a56b; }
+.saturn { --color: #e9d28a; }
+.uranus { --color: #6fe0e0; }
+.neptune { --color: #6a7bff; }
+.sun { --color: #ffb627; }
+
+/* 12. Фото планет на фоне страниц.
+   Сверху — тёмный полупрозрачный слой (linear-gradient):
+   чем больше последнее число в rgba(), тем темнее слой.
+*/
+body.mercury {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("mercury.webp") center / cover fixed no-repeat #0a0d24;
+}
+body.venus {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("venus.jpeg") center / cover fixed no-repeat #0a0d24;
+}
+body.earth {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("earth.jpeg") center / cover fixed no-repeat #0a0d24;
+}
+body.mars {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("mars.jpeg") center / cover fixed no-repeat #0a0d24;
+}
+body.jupiter {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("jupyter.jpg") center / cover fixed no-repeat #0a0d24;
+}
+body.saturn {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("saturn.jpg") center / cover fixed no-repeat #0a0d24;
+}
+body.uranus {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("uranus.jpeg") center / cover fixed no-repeat #0a0d24;
+}
+body.neptune {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("neptune.webp") center / cover fixed no-repeat #0a0d24;
+}
+body.sun {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("sun.webp") center / cover fixed no-repeat #0a0d24;
+}
+/* 13. Карточки с фото планет: тёмный слой сверху, чтобы читался текст */
+.card.mercury { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("mercury.webp") center / cover no-repeat #1d2556; }
+.card.venus { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("venus.jpeg") center / cover no-repeat #1d2556; }
+.card.earth { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("earth.jpeg") center / cover no-repeat #1d2556; }
+.card.mars { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("mars.jpeg") center / cover no-repeat #1d2556; }
+.card.jupiter { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("jupyter.jpg") center / cover no-repeat #1d2556; }
+.card.saturn { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("saturn.jpg") center / cover no-repeat #1d2556; }
+.card.uranus { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("uranus.jpeg") center / cover no-repeat #1d2556; }
+.card.neptune { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("neptune.webp") center / cover no-repeat #1d2556; }
+.card.sun { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("sun.webp") center / cover no-repeat #1d2556; }
+.card.moons { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("luna.jpeg") center / cover no-repeat #1d2556; }
+.card.milky_way { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("milky_way.jpg") center / cover no-repeat #1d2556; }  
+.card:hover { filter: brightness(1.15); }
+.card h3, .card p { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
+
+/* 14. Сравнение размеров: диаметр в тыс. км = ширина кружка в px */
+.lead.small { font-size: 16px; }
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 12px;
+  margin-top: 24px;
+  padding-top: 8px;
+}
+.size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.size .dot {
+  display: block;
+  width: calc(var(--d) * 1px);
+  height: calc(var(--d) * 1px);
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 18px var(--color);
+}
+
+/* 15. Немного тем из докладов: id, состояния ссылок, td:hover */
+#facts {
+  border-left: 4px solid var(--color);
+  padding-left: 12px;
+}
+a:focus, a:active { outline: 2px solid var(--color); }
+td:hover { background: #27317a; }
+tr.current td { color: var(--color); font-weight: bold; }
+ul { list-style-type: square; }
+
+/* 16. Солнце */
+.card.wide { grid-column: 1 / -1; min-height: 90px; }
+.pager a:only-child { margin-left: auto; }
+
+/* Солнце на графике: виден только край огромного диска */
+.size.edge { align-self: stretch; justify-content: flex-end; }
+.size.edge .dot {
+  width: 60px;
+  height: 160px;
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;   /* плоская левая сторона: диск «обрезан» */
+  background: radial-gradient(circle at 0% 50%, #ffcf5a, #ff9d1a 75%);
+  box-shadow: 0 0 22px #ffb627;
+}
+
+/* 17. Фон главной страницы: фото галактики.*/
+body.home {
+  background: linear-gradient(rgba(10, 13, 36, 0.2), rgba(10, 13, 36, 0.5)), url("milky_way.jpg") center / cover fixed no-repeat #0a0d24;
+}
+
+/* Тёмная полупрозрачная панель под текстом главной */
+body.home main {
+  background: rgba(10, 13, 36, 0.55);
+  border-radius: 20px;
+  margin: 24px auto;
+}
+
+/* 18. Новое: карточка Солнца с фото, фото на страницах, новые страницы */
+a.card { display: block; }
+.card.sun {
+  min-height: 170px;
+  margin-bottom: 28px;
+  background: linear-gradient(rgba(10, 13, 36, 0.05), rgba(10, 13, 36, 0.6)), url("sun.webp") center 40% / cover no-repeat #1d2556;
+}
+.card.sun h3 { font-size: 26px; }
+.photo {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--color);
+  box-shadow: 0 0 30px var(--color);
+  margin: 0 0 28px;
+}
+.moon { --color: #d9d9e3; }
+.pluto { --color: #c9a58a; }
+.facts { --color: #ffd479; }
+
+/* 19. Спутники: фото, цвета, кнопка «назад» */
+.phobos { --color: #c9a99a; }
+.deimos { --color: #b9b2a8; }
+body.moon { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("luna.jpeg") center / cover fixed no-repeat #0a0d24; }
+body.pluto { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("pluton.jpeg") center / cover fixed no-repeat #0a0d24; }
+body.phobos { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("fobos.jpeg") center / cover fixed no-repeat #0a0d24; }
+.card.pluto { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("pluton.jpeg") center / cover no-repeat #1d2556; }
+.pager.back a:only-child { margin-left: 0; }
+
+/* 20. Деймос: фото и чёрный фон кружка */
+.photo { background: #000; }
+body.deimos { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("deimos.jpg") center / cover fixed no-repeat #0a0d24; }
+
+/* 20. Деймос: фото на фоне страницы */
+body.deimos {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("Deimos.jpg") center / cover fixed no-repeat #0a0d24;
+}
+
+/* 21. Спутники Юпитера, Сатурна, Урана и Плутона */
+.moons { --color: #d9d9e3; }
+body.moons { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("luna.jpeg") center / cover fixed no-repeat #0a0d24; }
+.io { --color: #e6d84a; }
+body.io { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("io.jpg") center / cover fixed no-repeat #0a0d24; }
+.europa { --color: #d9a273; }
+body.europa { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("europe.jpeg") center / cover fixed no-repeat #0a0d24; }
+.ganymede { --color: #c4a484; }
+body.ganymede { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("ganimed.jpg") center / cover fixed no-repeat #0a0d24; }
+.callisto { --color: #b08968; }
+body.callisto { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("callisto.webp") center / cover fixed no-repeat #0a0d24; }
+.metis { --color: #a9a9b8; }
+body.metis { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("metida.jpeg") center / cover fixed no-repeat #0a0d24; }
+.thebe { --color: #9fa8b8; }
+body.thebe { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("fiva.jpg") center / cover fixed no-repeat #0a0d24; }
+.mimas { --color: #bdbdbd; }
+body.mimas { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("mimas.jpeg") center / cover fixed no-repeat #0a0d24; }
+.enceladus { --color: #9ee7f5; }
+body.enceladus { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("endselad.png") center / cover fixed no-repeat #0a0d24; }
+.dione { --color: #d0d0d8; }
+body.dione { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("diona.jpg") center / cover fixed no-repeat #0a0d24; }
+.rhea { --color: #c8c8c8; }
+body.rhea { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("reya.jpg") center / cover fixed no-repeat #0a0d24; }
+.titan { --color: #7fd1a0; }
+body.titan { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("titan.jpeg") center / cover fixed no-repeat #0a0d24; }
+.miranda { --color: #b5b5b5; }
+body.miranda { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("miranda.jpg") center / cover fixed no-repeat #0a0d24; }
+.titania { --color: #c9a98a; }
+body.titania { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("titania.jpg") center / cover fixed no-repeat #0a0d24; }
+.charon { --color: #bdbdc4; }
+body.charon { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("haron.jpeg") center / cover fixed no-repeat #0a0d24; }
+.styx { --color: #a8a8b8; }
+body.styx { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("stiks.webp") center / cover fixed no-repeat #0a0d24; }
+.nix { --color: #b8a8c8; }
+body.nix { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("nikta.jpg") center / cover fixed no-repeat #0a0d24; }
+
+body.home {
+  background: linear-gradient(rgba(10, 13, 36, 0.2), rgba(10, 13, 36, 0.5)), url("milky_way.jpg") center / cover fixed no-repeat #0a0d24;
+}
+
+/* 22. Карточки спутников на главной: фото из тех же файлов, что и на страницах спутников */
+.group { margin: 28px 0 0; font-size: 18px; color: #c4c9ea; }
+.group + .cards { margin-top: 12px; }
+.cards.moons { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.cards.moons .card { min-height: 96px; }
+.card.moon { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("luna.jpeg") center / cover no-repeat #1d2556; }
+.card.phobos { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("fobos.jpeg") center / cover no-repeat #1d2556; }
+.card.deimos { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("Deimos.jpg") center / cover no-repeat #1d2556; }
+.card.io { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("io.jpg") center / cover no-repeat #1d2556; }
+.card.europa { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("europe.jpeg") center / cover no-repeat #1d2556; }
+.card.ganymede { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("ganimed.jpg") center / cover no-repeat #1d2556; }
+.card.callisto { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("callisto.webp") center / cover no-repeat #1d2556; }
+.card.metis { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("metida.jpeg") center / cover no-repeat #1d2556; }
+.card.thebe { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("fiva.jpg") center / cover no-repeat #1d2556; }
+.card.mimas { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("mimas.jpeg") center / cover no-repeat #1d2556; }
+.card.enceladus { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("endselad.png") center / cover no-repeat #1d2556; }
+.card.dione { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("diona.jpg") center / cover no-repeat #1d2556; }
+.card.rhea { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("reya.jpg") center / cover no-repeat #1d2556; }
+.card.titan { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("titan.jpeg") center / cover no-repeat #1d2556; }
+.card.miranda { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("miranda.jpg") center / cover no-repeat #1d2556; }
+.card.titania { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("titania.jpg") center / cover no-repeat #1d2556; }
+.card.charon { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("haron.jpeg") center / cover no-repeat #1d2556; }
+.card.nix { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("nikta.jpg") center / cover no-repeat #1d2556; }
+.card.styx { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("stiks.webp") center / cover no-repeat #1d2556; }
+
+/* 23. Меню и мобильная версия */
+header { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+header a { margin-right: 0; }
+header a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
+@media (max-width: 600px) {
+  header { padding: 12px 16px; }
+  main { padding: 24px 16px; }
+  h1 { font-size: 32px; }
+  .lead { font-size: 17px; }
+  .symbol { font-size: 110px; right: 12px; }
+  .photo { width: 160px; height: 160px; }
+  th, td { padding: 10px 12px; }
+  .cards.moons { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+
+/* 24. Сравнение размеров: кружок приподнимается при наведении */
+.size { transition: transform 0.2s; }
+.size:hover { transform: translateY(-10px); }
+.size .dot { transition: box-shadow 0.2s; }
+.size:hover .dot { box-shadow: 0 0 28px var(--color); }
