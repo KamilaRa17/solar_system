@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клуб астрономов — Солнечная система</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="club">
+  <header>
+    <a class="logo" href="index.html">Солнечная система</a>
+    <a href="sun.html">Солнце</a><a href="mercury.html">Меркурий</a><a href="venus.html">Венера</a><a href="earth.html">Земля</a><a href="mars.html">Марс</a><a href="jupiter.html">Юпитер</a><a href="saturn.html">Сатурн</a><a href="uranus.html">Уран</a><a href="neptune.html">Нептун</a><a href="pluto.html">Плутон</a><a href="facts.html">Рекорды</a><a href="club.html" aria-current="page">Клуб</a>
+  </header>
+
+  <main>
+    <div class="symbol">✉&#xFE0E;</div>
+    <h1>Клуб астрономов</h1>
+    <p class="type">Присоединяйтесь и расскажите, что вам интересно</p>
+
+    <form id="club-form" action="/data.php" method="post" enctype="multipart/form-data">
+      <label for="username">Имя пользователя:</label>
+      <input type="text" id="username" name="username" placeholder="Имя пользователя" required>
+
+      <label for="email">Электронная почта:</label>
+      <input type="email" id="email" name="email" placeholder="Email" required>
+
+      <label for="password">Пароль:</label>
+      <input type="password" id="password" name="password" placeholder="Пароль" required>
+
+      <label for="planet">Любимая планета:</label>
+      <select id="planet" name="planet">
+        <option value="">Выберите планету</option>
+        <option value="sun">Солнце</option>
+        <option value="mercury">Меркурий</option>
+        <option value="venus">Венера</option>
+        <option value="earth">Земля</option>
+        <option value="mars">Марс</option>
+        <option value="jupiter">Юпитер</option>
+        <option value="saturn">Сатурн</option>
+        <option value="uranus">Уран</option>
+        <option value="neptune">Нептун</option>
+        <option value="pluto">Плутон</option>
+      </select>
+
+      <label for="about">Расскажите о себе:</label>
+      <textarea id="about" name="about" rows="5" cols="60" placeholder="Что вам интересно в космосе?"></textarea>
+
+      <button type="submit">Отправить</button>
+      <p id="thanks" class="thanks" hidden>Спасибо! Заявка принята.</p>
+    </form>
+
+    <p class="pager">
+      <a href="facts.html">&larr; Рекорды</a>
+      <a href="index.html">Главная &rarr;</a>
+    </p>
+  </main>
+
+  <footer>&copy; 2026 kamilevskiycomp</footer>
+
+  <script>
+    document.getElementById("club-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("thanks").hidden = false;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
