@@ -197,6 +197,7 @@ footer {
 .saturn { --color: #e9d28a; }
 .uranus { --color: #6fe0e0; }
 .neptune { --color: #6a7bff; }
+.pluton { --color: #c9a58a; }
 .sun { --color: #ffb627; }
 
 /* 12. Фото планет на фоне страниц.
@@ -230,6 +231,9 @@ body.neptune {
 body.sun {
   background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("sun.webp") center / cover fixed no-repeat #0a0d24;
 }
+body.pluton {
+  background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("pluton.jpeg") center / cover fixed no-repeat #0a0d24;
+}
 /* 13. Карточки с фото планет: тёмный слой сверху, чтобы читался текст */
 .card.mercury { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("mercury.webp") center / cover no-repeat #1d2556; }
 .card.venus { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("venus.jpeg") center / cover no-repeat #1d2556; }
@@ -241,6 +245,7 @@ body.sun {
 .card.neptune { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("neptune.webp") center / cover no-repeat #1d2556; }
 .card.sun { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("sun.webp") center / cover no-repeat #1d2556; }
 .card.milky_way { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("milky_way.jpg") center / cover no-repeat #1d2556; }  
+.card.pluton { background: linear-gradient(rgba(10, 13, 36, 0.35), rgba(10, 13, 36, 0.75)), url("pluton.jpeg") center / cover no-repeat #1d2556; }
 .card:hover { filter: brightness(1.15); }
 .card h3, .card p { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
 
@@ -341,7 +346,7 @@ body.phobos { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 3
 
 /* 20. Деймос: фото и чёрный фон кружка */
 .photo { background: #000; }
-body.deimos { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("deimos.jpg") center / cover fixed no-repeat #0a0d24; }
+body.deimos { background: linear-gradient(rgba(10, 13, 36, 0.65), rgba(10, 13, 36, 0.85)), url("Deimos.jpg") center / cover fixed no-repeat #0a0d24; }
 
 /* 20. Деймос: фото на фоне страницы */
 body.deimos {
